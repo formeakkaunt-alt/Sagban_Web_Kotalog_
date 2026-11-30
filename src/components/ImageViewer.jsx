@@ -1,5 +1,6 @@
 import React, { useEffect, useCallback, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { getProductInfo } from '../data/catalogData';
 
 const faceStyle = {
   backfaceVisibility: 'hidden',
@@ -110,7 +111,12 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
   const justSwipedRef = useRef(false);
   const minSwipeDistance = 40;
 
-  const details = (currentItem && currentItem.details) || {};
+  const meta = getProductInfo(currentItem);
+  const details = {
+    title: meta.title,
+    weight: meta.weight,
+    ...((currentItem && currentItem.details) || {}),
+  };
   const filledFields = DETAIL_FIELDS.filter((f) => details[f.key]);
   const hasDetails = Boolean(details.title || filledFields.length > 0);
   // Text on the back fades in one line after another once the card has turned

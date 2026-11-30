@@ -1,10 +1,13 @@
 import React from 'react';
+import { getProductInfo } from '../data/catalogData';
 
 export default function ProductImageCard({ item, index, onClick }) {
+  const { title, weight } = getProductInfo(item);
+
   return (
     <div
       onClick={onClick}
-      className="group relative bg-white rounded-2xl sm:rounded-3xl border border-cream-300/80 p-3 sm:p-4 shadow-premium hover:shadow-premium-hover transition-all duration-400 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden animate-fade-in"
+      className="group relative bg-white rounded-2xl sm:rounded-3xl border border-cream-300/80 p-3 sm:p-4 shadow-premium hover:shadow-premium-hover transition-all duration-400 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden animate-fade-in flex flex-col justify-between"
       style={{ animationDelay: `${(index % 6) * 60}ms` }}
     >
       {/* Inner Image Container / Frame */}
@@ -13,7 +16,7 @@ export default function ProductImageCard({ item, index, onClick }) {
         {item.image ? (
           <img
             src={item.image}
-            alt="Продукция SAGBAN"
+            alt={title || "Продукция SAGBAN"}
             className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-luxury"
             loading="lazy"
           />
@@ -51,6 +54,39 @@ export default function ProductImageCard({ item, index, onClick }) {
         </div>
 
       </div>
+
+      {/* Product Title and Brand Scale / Tarozi Weight Block */}
+      {(title || weight) && (
+        <div className="mt-3 sm:mt-4 pt-1 flex flex-col items-center text-center">
+          {title && (
+            <h3 className="font-serif font-bold text-sm sm:text-base lg:text-[17px] text-burgundy-950 mb-2 line-clamp-2 px-1 leading-snug">
+              {title}
+            </h3>
+          )}
+
+          {weight && (
+            <div className="w-full max-w-[260px] sm:max-w-[280px] mx-auto mt-auto pt-1">
+              {/* Top horizontal gold line */}
+              <div className="h-[2px] w-full bg-[#AA986B]"></div>
+
+              {/* Scale icon + Divider + Weight text */}
+              <div className="flex items-center justify-center h-8 sm:h-9">
+                <div className="w-12 sm:w-14 flex items-center justify-center py-0.5">
+                  <img
+                    src="/images/icons/tarozi-gold.png"
+                    alt="Вес"
+                    className="h-6 sm:h-7 w-auto object-contain"
+                  />
+                </div>
+                <div className="w-[2px] h-6 sm:h-7 bg-[#AA986B]"></div>
+                <div className="flex-1 text-center font-bold text-sm sm:text-base text-[#AA986B] tracking-wide px-2 font-mono whitespace-nowrap">
+                  {weight}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
