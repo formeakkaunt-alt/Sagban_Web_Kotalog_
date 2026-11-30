@@ -517,7 +517,7 @@ export const PRODUCT_INFO = {
   'estonskaya-premium-ms-sagban.jpg': { title: "Эстонская Premium", weight: "~1,6 кг" },
   'dlya-zavtraka-ms-400g.jpg': { title: "Для завтрака", weight: "~0,4 кг" },
   'shedevr-blue.jpg': { title: "Шедевр Blue", weight: "~1,6 кг" },
-  'molochniy-ekstra-ms-sagban.jpg': { title: "Молочный экстра", weight: "~0,5 кг" },
+  'molochniy-ekstra-ms-sagban.jpg': { title: "Молочный экстра", weight: "~1,6 кг" },
   'ekstra-ms-400g.jpg': { title: "Экстра", weight: "~0,4 кг" },
   'molochnaya-ekstra-ms-400g.jpg': { title: "Молочная экстра", weight: "~0,4 кг" },
   'doktorskaya-domik-salom-900g.jpg': { title: "Докторская Домик Salom", weight: "~0,9 кг" },
