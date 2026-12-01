@@ -8,3 +8,5 @@ dist-ssr
 saved_photos/
 .original_backup/
 saved_straight_images/
+.vercel
+.env*

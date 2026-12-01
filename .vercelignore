@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+.git
+.env*
+.DS_Store
+/*.pdf
+*.log
+saved_photos
+.original_backup
+saved_straight_images
+Sagban Makiz Salom Novza.jpg
+sagban_card.jpg
