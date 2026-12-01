@@ -1,6 +1,7 @@
 import React, { useEffect, useCallback, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { getProductInfo } from '../data/catalogData';
+import { preloadImage } from '../utils/preload';
 
 const faceStyle = {
   backfaceVisibility: 'hidden',
@@ -123,10 +124,15 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
   const revealClass = isFlipped ? 'back-reveal' : 'opacity-0';
   const revealDelay = (step) => `${380 + step * 80}ms`;
 
-  // Always show the photo side when switching to another product
+  // Always show the photo side when switching to another product, and preload neighbors
   useEffect(() => {
     setIsFlipped(false);
-  }, [currentIndex]);
+    if (!items || items.length <= 1) return;
+    const prevItem = items[(currentIndex - 1 + items.length) % items.length];
+    const nextItem = items[(currentIndex + 1) % items.length];
+    if (prevItem?.image) preloadImage(prevItem.image);
+    if (nextItem?.image) preloadImage(nextItem.image);
+  }, [currentIndex, items]);
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === 'Escape') {
@@ -181,7 +187,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
 
   return createPortal(
     <div 
-      className="fixed inset-0 z-[99999] flex flex-col items-center justify-between p-4 sm:p-6 bg-black/92 backdrop-blur-md select-none transition-opacity duration-300"
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-between p-4 sm:p-6 bg-black/95 select-none transition-opacity duration-200"
       onTouchStart={onTouchStartHandler}
       onTouchMove={onTouchMoveHandler}
       onTouchEnd={onTouchEndHandler}
@@ -258,6 +264,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
                   key={currentItem.image}
                   src={currentItem.image}
                   alt="Продукция SAGBAN"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   draggable={false}
                 />
@@ -408,7 +415,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
       {/* Bottom Thumbnails Strip */}
       {items.length > 1 && (
         <div className="relative z-20 w-full max-w-4xl py-2 flex items-center justify-center">
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-black/60 backdrop-blur-sm border border-white/15 overflow-x-auto max-w-full">
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-black/75 border border-white/15 overflow-x-auto max-w-full">
             {items.map((item, idx) => (
               <button
                 key={item.id || idx}
@@ -416,14 +423,14 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
                   e.stopPropagation();
                   if (onSelectIndex) onSelectIndex(idx);
                 }}
-                className={`relative flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border-2 transition-all duration-200 bg-white p-1 cursor-pointer ${
+                className={`relative flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border-2 transition-transform duration-200 bg-white p-1 cursor-pointer ${
                   idx === currentIndex
                     ? 'border-burgundy-500 scale-110 shadow-lg ring-2 ring-burgundy-400'
                     : 'border-white/30 opacity-60 hover:opacity-100 hover:border-white'
                 }`}
               >
                 {item.image ? (
-                  <img src={item.image} alt="" className="w-full h-full object-contain" />
+                  <img src={item.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-ink-700">
                     {idx + 1}

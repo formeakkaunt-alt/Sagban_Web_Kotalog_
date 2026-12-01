@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import CatalogSelector from '../components/CatalogSelector';
 import CategoryGrid from '../components/CategoryGrid';
 import { CATALOGS } from '../data/catalogData';
+import { preloadImage } from '../utils/preload';
 
 export default function HomePage({ 
   selectedCatalog, 
@@ -9,6 +10,12 @@ export default function HomePage({
   onSelectCategory 
 }) {
   const currentCatalog = selectedCatalog ? CATALOGS[selectedCatalog] : null;
+
+  // Warm the certificate image in background after hero paints so clicking it opens instantly
+  useEffect(() => {
+    const timer = setTimeout(() => preloadImage('/certificate.jpg'), 900);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-280px)] py-10 sm:py-14">
@@ -18,6 +25,8 @@ export default function HomePage({
         <img 
           src="/images/logo-sagban.png" 
           alt="SAGBAN" 
+          fetchPriority="high"
+          decoding="async"
           className="h-16 sm:h-20 lg:h-24 w-auto object-contain drop-shadow-sm mb-4 transition-transform duration-500 hover:scale-105"
         />
         <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-ink-500 font-medium">

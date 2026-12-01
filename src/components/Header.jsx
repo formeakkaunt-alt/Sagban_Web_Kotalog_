@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { preloadImage } from '../utils/preload';
 
 // Name of the hashed JS bundle that is currently running, e.g. "/assets/index-AbC123.js".
 // Every deploy with new products/data produces a new name, so it works as a version id.
@@ -133,7 +134,7 @@ export default function Header({ onLogoClick, onCertificateClick }) {
         </div>
       )}
 
-      <header className="sticky top-0 z-40 w-full bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80 transition-all duration-300">
+      <header className="sticky top-0 z-40 w-full bg-cream-50/95 md:bg-cream-50/90 md:backdrop-blur-sm border-b border-cream-200/80 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
           
           {/* Left: Brand Logo */}
@@ -145,6 +146,7 @@ export default function Header({ onLogoClick, onCertificateClick }) {
             <img 
               src="/images/logo-sagban.png" 
               alt="SAGBAN" 
+              decoding="async"
               className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <span className="hidden sm:inline-block text-[10px] tracking-[0.25em] uppercase text-ink-500 font-medium group-hover:text-burgundy-700 transition-colors duration-400">
@@ -188,7 +190,9 @@ export default function Header({ onLogoClick, onCertificateClick }) {
             {/* Certificate Button */}
             <button
               onClick={onCertificateClick}
-              className="relative group overflow-hidden px-4 py-2 sm:px-6 sm:py-2.5 rounded-full border border-burgundy-700/30 bg-white/90 hover:bg-burgundy-800 text-burgundy-900 hover:text-cream-50 shadow-sm hover:shadow-premium-hover transition-all duration-400 ease-luxury focus:outline-none cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0"
+              onMouseEnter={() => preloadImage('/certificate.jpg')}
+              onTouchStart={() => preloadImage('/certificate.jpg')}
+              className="relative group overflow-hidden px-4 py-2 sm:px-6 sm:py-2.5 rounded-full border border-burgundy-700/30 bg-white/90 hover:bg-burgundy-800 text-burgundy-900 hover:text-cream-50 shadow-sm hover:shadow-premium-hover transition-[transform,box-shadow,background-color,color] duration-300 ease-luxury focus:outline-none cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0"
               aria-label="Сертификат"
             >
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-burgundy-800 transition-transform duration-400 ease-luxury"></div>

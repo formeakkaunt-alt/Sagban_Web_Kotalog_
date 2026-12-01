@@ -1,4 +1,5 @@
 import React from 'react';
+import { preloadImage } from '../utils/preload';
 
 export default function CategoryCard({ category, index, onClick }) {
   const romanNumerals = ['I', 'II', 'III', 'IV', 'V'];
@@ -23,7 +24,9 @@ export default function CategoryCard({ category, index, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`group relative flex flex-col justify-between w-full h-52 sm:h-56 lg:h-60 xl:h-64 p-6 sm:p-7 rounded-2xl border text-left transition-all duration-400 ease-luxury shadow-premium hover:shadow-premium-hover transform hover:-translate-y-1 hover:scale-[1.02] overflow-hidden focus:outline-none cursor-pointer animate-fade-in stagger-${index + 1} ${
+      onMouseEnter={() => preloadImage(category.pageBgImage)}
+      onTouchStart={() => preloadImage(category.pageBgImage)}
+      className={`group relative flex flex-col justify-between w-full h-52 sm:h-56 lg:h-60 xl:h-64 p-6 sm:p-7 rounded-2xl border text-left transition-[transform,box-shadow,border-color] duration-300 ease-luxury shadow-premium hover:shadow-premium-hover transform hover:-translate-y-1 hover:scale-[1.02] overflow-hidden focus:outline-none cursor-pointer animate-fade-in stagger-${index + 1} ${
         hasBg
           ? 'border-burgundy-700/30'
           : 'bg-white border-cream-200 hover:border-burgundy-700/50'
@@ -35,7 +38,9 @@ export default function CategoryCard({ category, index, onClick }) {
           <img
             src={category.bgImage}
             alt={category.title}
-            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-luxury group-hover:scale-105"
+            decoding="async"
+            fetchPriority={index < 3 ? 'high' : 'auto'}
+            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-400 ease-luxury group-hover:scale-105"
           />
           {/* Dark gradient overlay for readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 group-hover:from-black/75 group-hover:via-black/35 transition-all duration-400"></div>

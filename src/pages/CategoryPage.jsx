@@ -46,11 +46,12 @@ export default function CategoryPage({ categorySlug, activeCatalog, onBack }) {
       
       {/* Light Atmospheric Background Photo if available */}
       {((!isSalomOpen && category.pageBgImage) || (isSalomOpen && category.salomPageBgImage)) && (
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden transform-gpu">
           <img 
             src={isSalomOpen ? category.salomPageBgImage : category.pageBgImage} 
             alt="" 
-            className="w-full h-full object-cover object-center opacity-30 filter blur-[0.5px] scale-105"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-30 scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-cream-50/70 via-cream-50/40 to-cream-50/80"></div>
         </div>
@@ -107,6 +108,7 @@ export default function CategoryPage({ categorySlug, activeCatalog, onBack }) {
               <img
                 src="/images/logo-salom-header.png"
                 alt="Salom"
+                decoding="async"
                 className="h-24 sm:h-28 md:h-32 w-auto object-contain transition-transform duration-300 hover:scale-105"
               />
             </div>
@@ -173,6 +175,7 @@ export default function CategoryPage({ categorySlug, activeCatalog, onBack }) {
               <img
                 src="/images/logo-salom.png"
                 alt="Salom"
+                decoding="async"
                 className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 ease-luxury group-hover:scale-105"
               />
               <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-950 text-white flex items-center justify-center shadow-sm transition-transform duration-300 ease-luxury group-hover:translate-x-1">

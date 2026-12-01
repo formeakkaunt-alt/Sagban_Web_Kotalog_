@@ -26,7 +26,7 @@ export default function CatalogSelector({ selectedCatalog, onSelectCatalog }) {
             <button
               key={catalog.id}
               onClick={() => handleCatalogClick(catalog)}
-              className={`relative group overflow-hidden px-8 py-5 sm:py-6 rounded-2xl border text-center transition-all duration-400 ease-luxury cursor-pointer focus:outline-none ${
+              className={`relative group overflow-hidden px-8 py-5 sm:py-6 rounded-2xl border text-center transition-[transform,box-shadow,background-color,border-color] duration-300 ease-luxury cursor-pointer focus:outline-none ${
                 isSelected
                   ? 'bg-burgundy-800 text-cream-50 border-burgundy-700 shadow-premium-hover scale-[1.02]'
                   : 'bg-white text-ink-900 border-cream-200 hover:border-burgundy-700/50 hover:bg-cream-100/50 shadow-premium hover:shadow-premium-hover hover:scale-[1.01]'

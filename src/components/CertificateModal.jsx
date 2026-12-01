@@ -29,7 +29,7 @@ export default function CertificateModal({ isOpen, onClose }) {
       
       {/* Darkened Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/90 backdrop-blur-md transition-opacity duration-300"
+        className="absolute inset-0 bg-black/92 transition-opacity duration-200"
         onClick={onClose}
       ></div>
 
@@ -67,6 +67,7 @@ export default function CertificateModal({ isOpen, onClose }) {
           <img
             src="/certificate.jpg"
             alt="Сертификат соответствия «SAGBAN»"
+            decoding="async"
             className="max-h-[75vh] w-auto object-contain rounded-xl shadow-md border border-cream-200"
           />
         </div>

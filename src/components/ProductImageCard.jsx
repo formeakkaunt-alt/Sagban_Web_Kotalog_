@@ -3,12 +3,13 @@ import { getProductInfo } from '../data/catalogData';
 
 export default function ProductImageCard({ item, index, onClick }) {
   const { title, weight } = getProductInfo(item);
+  const shouldFade = index < 12;
 
   return (
     <div
       onClick={onClick}
-      className="group relative bg-white rounded-2xl sm:rounded-3xl border border-cream-300/80 p-3 sm:p-4 shadow-premium hover:shadow-premium-hover transition-all duration-400 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden animate-fade-in flex flex-col justify-between"
-      style={{ animationDelay: `${(index % 6) * 60}ms` }}
+      className={`product-card-opt group relative bg-white rounded-2xl sm:rounded-3xl border border-cream-300/80 p-3 sm:p-4 shadow-premium hover:shadow-premium-hover transition-[transform,box-shadow] duration-300 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between ${shouldFade ? 'animate-fade-in' : ''}`}
+      style={shouldFade ? { animationDelay: `${(index % 6) * 25}ms` } : undefined}
     >
       {/* Inner Image Container / Frame */}
       <div className="relative aspect-[4/3] sm:aspect-square w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white flex items-center justify-center border border-cream-200/50">
@@ -17,8 +18,10 @@ export default function ProductImageCard({ item, index, onClick }) {
           <img
             src={item.image}
             alt={title || "Продукция SAGBAN"}
-            className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 ease-luxury"
-            loading="lazy"
+            className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300 ease-luxury"
+            loading={index < 6 ? 'eager' : 'lazy'}
+            fetchPriority={index < 3 ? 'high' : 'auto'}
+            decoding="async"
           />
         ) : (
           /* Premium Photo Placeholder */
@@ -75,6 +78,9 @@ export default function ProductImageCard({ item, index, onClick }) {
                   <img
                     src="/images/icons/tarozi-gold.png"
                     alt="Вес"
+                    width="24"
+                    height="28"
+                    decoding="async"
                     className="h-6 sm:h-7 w-auto object-contain"
                   />
                 </div>

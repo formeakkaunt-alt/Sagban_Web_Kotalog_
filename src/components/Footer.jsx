@@ -13,6 +13,8 @@ export default function Footer() {
             <img 
               src="/images/logo-sagban.png" 
               alt="SAGBAN" 
+              loading="lazy"
+              decoding="async"
               className="h-10 sm:h-12 w-auto object-contain drop-shadow-sm"
             />
             <div>
