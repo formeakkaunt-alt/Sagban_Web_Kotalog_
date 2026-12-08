@@ -187,7 +187,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
 
   return createPortal(
     <div 
-      className="fixed inset-0 z-[99999] flex flex-col items-center justify-between p-4 sm:p-6 bg-black/95 select-none transition-opacity duration-200"
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-between p-4 sm:p-6 bg-cream-50/75 backdrop-blur-md select-none transition-opacity duration-200"
       onTouchStart={onTouchStartHandler}
       onTouchMove={onTouchMoveHandler}
       onTouchEnd={onTouchEndHandler}
@@ -195,15 +195,15 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
     >
       
       {/* Top Bar: Counter & Close */}
-      <div className="relative z-20 w-full max-w-6xl flex items-center justify-between text-white pt-2 pb-1">
-        <span className="text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold bg-white/15 px-4 py-1.5 rounded-full border border-white/20">
+      <div className="relative z-20 w-full max-w-6xl flex items-center justify-between pt-2 pb-1">
+        <span className="text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold bg-white/85 text-burgundy-950 px-4 py-1.5 rounded-full border border-cream-300 shadow-sm">
           {currentIndex + 1} / {items.length}
         </span>
 
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-burgundy-700 border border-white/25 flex items-center justify-center text-white transition-all duration-200 cursor-pointer shadow-lg hover:scale-105"
+          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-burgundy-800 border border-cream-300 flex items-center justify-center text-burgundy-950 hover:text-white transition-[transform,background-color,color] duration-200 cursor-pointer shadow-md hover:scale-105"
           aria-label="Закрыть"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -415,7 +415,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
       {/* Bottom Thumbnails Strip */}
       {items.length > 1 && (
         <div className="relative z-20 w-full max-w-4xl py-2 flex items-center justify-center">
-          <div className="flex items-center gap-2 p-2 rounded-2xl bg-black/75 border border-white/15 overflow-x-auto max-w-full">
+          <div className="flex items-center gap-2 p-2 rounded-2xl bg-black/65 border border-white/20 overflow-x-auto max-w-full shadow-lg">
             {items.map((item, idx) => (
               <button
                 key={item.id || idx}
