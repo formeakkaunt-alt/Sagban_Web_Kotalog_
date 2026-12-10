@@ -1,15 +1,19 @@
 import React, { useEffect } from 'react';
 import CatalogSelector from '../components/CatalogSelector';
 import CategoryGrid from '../components/CategoryGrid';
+import ProductSearchSection from '../components/ProductSearchSection';
 import { CATALOGS } from '../data/catalogData';
 import { preloadImage } from '../utils/preload';
 
 export default function HomePage({ 
   selectedCatalog, 
   setSelectedCatalog, 
-  onSelectCategory 
+  onSelectCategory,
+  searchQuery = '',
+  onSearchQueryChange,
 }) {
   const currentCatalog = selectedCatalog ? CATALOGS[selectedCatalog] : null;
+  const isSearching = searchQuery.trim().length > 0;
 
   // Warm the certificate image in background after hero paints so clicking it opens instantly
   useEffect(() => {
@@ -34,8 +38,8 @@ export default function HomePage({
         </p>
       </div>
 
-      {/* Main Catalog Selection */}
-      <div className="w-full max-w-5xl px-4 flex flex-col items-center">
+      {/* Main Catalog Selection & Premium Search */}
+      <div className="w-full max-w-6xl px-4 flex flex-col items-center">
         <CatalogSelector
           selectedCatalog={selectedCatalog}
           onSelectCatalog={(catId) => {
@@ -43,8 +47,14 @@ export default function HomePage({
           }}
         />
 
-        {/* 4 Categories Displayed */}
-        {selectedCatalog && (
+        {/* Luxury Search Capsule & Dynamic Results */}
+        <ProductSearchSection
+          query={searchQuery}
+          onQueryChange={onSearchQueryChange}
+        />
+
+        {/* Categories Displayed when search is idle */}
+        {selectedCatalog && !isSearching && (
           <CategoryGrid
             activeCatalogName={currentCatalog?.name || ''}
             onSelectCategory={onSelectCategory}

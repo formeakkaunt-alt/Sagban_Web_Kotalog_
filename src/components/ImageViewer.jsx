@@ -418,7 +418,7 @@ export default function ImageViewer({ items, currentIndex, onClose, onPrev, onNe
           <div className="flex items-center gap-2 p-2 rounded-2xl bg-black/65 border border-white/20 overflow-x-auto max-w-full shadow-lg">
             {items.map((item, idx) => (
               <button
-                key={item.id || idx}
+                key={item._key || item.image || idx}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (onSelectIndex) onSelectIndex(idx);

@@ -7,6 +7,7 @@ import CertificateModal from './components/CertificateModal';
 
 export default function App() {
   const [selectedCatalog, setSelectedCatalog] = useState('sagban');
+  const [searchQuery, setSearchQuery] = useState('');
   const [isCertificateModalOpen, setIsCertificateModalOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState(window.location.pathname);
 
@@ -42,6 +43,11 @@ export default function App() {
     navigateTo('/');
   };
 
+  const handleLogoClick = () => {
+    setSearchQuery('');
+    navigateHome();
+  };
+
   const handleSelectCategory = (categorySlug) => {
     navigateTo(`/catalog/${categorySlug}`);
   };
@@ -55,7 +61,7 @@ export default function App() {
       
       {/* Top Header with Animated Certificate Button in Top Right */}
       <Header
-        onLogoClick={navigateHome}
+        onLogoClick={handleLogoClick}
         onCertificateClick={() => setIsCertificateModalOpen(true)}
       />
 
@@ -72,6 +78,8 @@ export default function App() {
             selectedCatalog={selectedCatalog}
             setSelectedCatalog={setSelectedCatalog}
             onSelectCategory={handleSelectCategory}
+            searchQuery={searchQuery}
+            onSearchQueryChange={setSearchQuery}
           />
         )}
       </main>

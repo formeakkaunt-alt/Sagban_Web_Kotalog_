@@ -1,16 +1,43 @@
 import React from 'react';
 import { getProductInfo } from '../data/catalogData';
 
-export default function ProductImageCard({ item, index, onClick }) {
+export default function ProductImageCard({ item, index, onClick, badge = null, premiumFrame = false }) {
   const { title, weight } = getProductInfo(item);
   const shouldFade = index < 12;
 
   return (
     <div
       onClick={onClick}
-      className={`product-card-opt group relative bg-white rounded-2xl sm:rounded-3xl border border-cream-300/80 p-3 sm:p-4 shadow-premium hover:shadow-premium-hover transition-[transform,box-shadow] duration-300 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between ${shouldFade ? 'animate-fade-in' : ''}`}
+      className={`product-card-opt group relative bg-white rounded-2xl sm:rounded-3xl ${
+        premiumFrame
+          ? 'border border-[#D9BC84]/85 hover:border-[#AA986B]'
+          : 'border border-cream-300/80'
+      } p-2.5 sm:p-4 shadow-premium hover:shadow-premium-hover transition-[transform,box-shadow,border-color] duration-300 ease-luxury transform hover:-translate-y-1 cursor-pointer overflow-hidden flex flex-col justify-between ${shouldFade ? 'animate-fade-in' : ''}`}
       style={shouldFade ? { animationDelay: `${(index % 6) * 25}ms` } : undefined}
     >
+      {/* Subtle champagne-gold top hairline accent on premium search cards */}
+      {premiumFrame && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-[#D9BC84] to-transparent"
+        />
+      )}
+
+      {/* Optional Brand & Category Pill Badge */}
+      {badge?.label && (
+        <div className="mb-2 sm:mb-2.5 flex items-center justify-start">
+          <span
+            className={`inline-flex items-center px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10.5px] font-bold tracking-wider uppercase border transition-colors ${
+              badge.variant === 'salom'
+                ? 'bg-burgundy-800 text-white border-burgundy-800 shadow-xs'
+                : 'bg-cream-50 text-burgundy-900 border-[#D9BC84]/90'
+            }`}
+          >
+            {badge.label}
+          </span>
+        </div>
+      )}
+
       {/* Inner Image Container / Frame */}
       <div className="relative aspect-[4/3] sm:aspect-square w-full rounded-xl sm:rounded-2xl overflow-hidden bg-white flex items-center justify-center border border-cream-200/50">
         
@@ -62,7 +89,11 @@ export default function ProductImageCard({ item, index, onClick }) {
       {(title || weight) && (
         <div className="mt-3 sm:mt-4 pt-1 flex flex-col items-center text-center">
           {title && (
-            <h3 className="font-serif font-bold text-sm sm:text-base lg:text-[17px] text-burgundy-950 mb-2 line-clamp-2 px-1 leading-snug">
+            <h3
+              className={`font-serif font-bold ${
+                premiumFrame ? 'text-[13px] sm:text-base lg:text-[17px]' : 'text-sm sm:text-base lg:text-[17px]'
+              } text-burgundy-950 mb-2 line-clamp-2 px-1 leading-snug`}
+            >
               {title}
             </h3>
           )}
@@ -74,18 +105,22 @@ export default function ProductImageCard({ item, index, onClick }) {
 
               {/* Scale icon + Divider + Weight text */}
               <div className="flex items-center justify-center h-8 sm:h-9">
-                <div className="w-12 sm:w-14 flex items-center justify-center py-0.5">
+                <div className={`${premiumFrame ? 'w-9 sm:w-14' : 'w-12 sm:w-14'} flex-shrink-0 flex items-center justify-center py-0.5`}>
                   <img
                     src="/images/icons/tarozi-gold.png"
                     alt="Вес"
                     width="24"
                     height="28"
                     decoding="async"
-                    className="h-6 sm:h-7 w-auto object-contain"
+                    className={`${premiumFrame ? 'h-5 sm:h-7' : 'h-6 sm:h-7'} w-auto object-contain`}
                   />
                 </div>
-                <div className="w-[2px] h-6 sm:h-7 bg-[#AA986B]"></div>
-                <div className="flex-1 text-center font-bold text-sm sm:text-base text-[#AA986B] tracking-wide px-2 font-mono whitespace-nowrap">
+                <div className="w-[2px] h-5 sm:h-7 bg-[#AA986B] flex-shrink-0"></div>
+                <div
+                  className={`flex-1 min-w-0 text-center font-bold ${
+                    premiumFrame ? 'text-[11.5px] sm:text-base px-1 sm:px-2' : 'text-sm sm:text-base px-2'
+                  } text-[#AA986B] tracking-wide font-mono truncate`}
+                >
                   {weight}
                 </div>
               </div>
